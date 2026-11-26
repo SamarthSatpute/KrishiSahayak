@@ -9,9 +9,10 @@ Both features REUSE the existing RAG pipeline in ``rag.py`` (the same embedding
 model, ChromaDB collection, Ollama call and source-citation helpers). Nothing is
 duplicated here, and there is no second collection or second LLM pipeline.
 
-The Streamlit UI in ``app.py`` only calls the functions in this module. Keeping
-the logic here (and free of any Streamlit import) means it can be tested without
-a running Streamlit server, exactly like the rest of the project.
+The web frontend calls these functions through the FastAPI adapter in
+``backend/api.py``. Keeping the logic here (and free of any web-framework
+import) means it can be tested without a running server, exactly like the rest
+of the project.
 """
 
 from __future__ import annotations

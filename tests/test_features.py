@@ -1,6 +1,6 @@
 """Unit tests for the Crop Advisory and Scheme Eligibility logic.
 
-These tests never start a Streamlit server and never contact Ollama. The RAG
+These tests never start a web server and never contact Ollama. The RAG
 pipeline calls (``rag.retrieve`` / ``rag.ask_ollama`` / ``rag.answer_question``)
 are mocked, so the tests run fully offline.
 

@@ -33,7 +33,8 @@ MINIMUM_PYTHON = (3, 11)
 # Each entry: (display name, possible import names, pip package name).
 # PyMuPDF can be imported as "pymupdf" (recommended) or the older "fitz".
 REQUIRED_PACKAGES = (
-    ("Streamlit", ("streamlit",), "streamlit"),
+    ("FastAPI", ("fastapi",), "fastapi"),
+    ("Uvicorn", ("uvicorn",), "uvicorn"),
     ("PyMuPDF", ("pymupdf", "fitz"), "pymupdf"),
     ("ChromaDB", ("chromadb",), "chromadb"),
     ("Sentence Transformers", ("sentence_transformers",), "sentence-transformers"),

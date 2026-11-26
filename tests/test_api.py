@@ -334,7 +334,7 @@ class StaticServingTests(ApiTestBase):
         self.assertEqual(js.status_code, 200)
 
     def test_private_files_are_not_exposed(self) -> None:
-        for path in ("/rag.py", "/app.py", "/requirements.txt", "/chroma_db", "/data/pdfs/1.pdf"):
+        for path in ("/rag.py", "/features.py", "/requirements.txt", "/chroma_db", "/data/pdfs/1.pdf"):
             with self.subTest(path=path):
                 self.assertEqual(self.client.get(path).status_code, 404)
 

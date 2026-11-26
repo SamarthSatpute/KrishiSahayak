@@ -21,6 +21,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import backend.api as api
 import features
 import index_documents as idx
 import ingest
@@ -280,24 +281,25 @@ class MarathiFeatureStringsTests(unittest.TestCase):
 
 class MarathiUITests(unittest.TestCase):
     def test_page_title_and_labels_are_marathi(self) -> None:
-        import app
-
-        for text in (
-            app.PAGE_TITLE,
-            app.ASK_BUTTON,
-            app.CROP_ASK_BUTTON,
-            app.ELIGIBILITY_BUTTON,
-        ):
+        html = (PROJECT_ROOT / "krishisahayak_frontend" / "index.html").read_text(
+            encoding="utf-8"
+        )
+        for text in ("कृषिसहायक", "प्रश्न विचारा", "पीक सल्ला", "योजना पात्रता तपासा"):
             with self.subTest(text=text):
+                self.assertIn(text, html)
                 self.assertTrue(ingest._has_devanagari(text))
 
     def test_source_label_uses_marathi_words(self) -> None:
-        import app
-
-        label = app.format_source_label(
-            {"document": "4.pdf", "chunk_index": 3, "page": 1}
+        js = (PROJECT_ROOT / "krishisahayak_frontend" / "js" / "app.js").read_text(
+            encoding="utf-8"
         )
-        self.assertEqual(label, "4.pdf — तुकडा 3, पृष्ठ 1")
+        self.assertIn("पान", js)
+        self.assertTrue(ingest._has_devanagari("पान"))
+
+        mapped = api._map_source({"document": "4.pdf", "chunk_index": 3, "page": 1})
+        self.assertEqual(mapped["filename"], "4.pdf")
+        self.assertEqual(mapped["page"], 1)
+        self.assertEqual(mapped["chunk_index"], 3)
 
 
 # ---------------------------------------------------------------------------
@@ -361,19 +363,18 @@ class RealPdfIntegrationTests(unittest.TestCase):
 
     def test_sources_can_be_cited_back_to_a_real_pdf(self) -> None:
         # Every source must identify an original Marathi PDF plus its page.
-        import app
-
         path = self.pdf_paths[0]
         chunk = ingest.build_chunks_for_file(path)[0]
-        label = app.format_source_label(
+        mapped = api._map_source(
             {
                 "document": chunk["document"],
                 "chunk_index": chunk["chunk_index"],
                 "page": chunk["page"],
             }
         )
-        self.assertIn(path.name, label)
-        self.assertIn(f"पृष्ठ {chunk['page']}", label)
+        self.assertIn(path.name, mapped["filename"])
+        self.assertEqual(mapped["page"], chunk["page"])
+        self.assertEqual(mapped["chunk_index"], chunk["chunk_index"])
 
 
 if __name__ == "__main__":

@@ -12,16 +12,14 @@ simple Marathi answer *with references to the original source PDF and page*.
 > **Current status: complete and Marathi-only.**
 > The 15 real Marathi government PDFs in `data/pdfs/` are ingested, embedded
 > with a **multilingual** Sentence Transformers model, stored in a local ChromaDB
-> collection, and answered through a Marathi Streamlit dashboard with four
-> sections: *प्रश्न विचारा* (Ask a question), *पीक सल्ला* (Crop Advisory),
-> *योजना पात्रता तपासा* (Scheme Eligibility) and *माहिती व मर्यादा*
-> (Information and limitations).
+> collection, and answered by the RAG pipeline in `rag.py`.
 >
-> The project also ships a standalone vanilla **HTML/CSS/JavaScript** frontend
-> (`krishisahayak_frontend/`) that is served by a small **FastAPI** backend
-> (`backend/api.py`) exposing the same pipeline over `/api`. Both interfaces call
-> the **same** `rag.py` / `features.py` functions; nothing is re-implemented. See
-> section 11.
+> The farmer-facing dashboard is a standalone vanilla **HTML/CSS/JavaScript**
+> frontend (`krishisahayak_frontend/`) served by a small **FastAPI** backend
+> (`backend/api.py`) on the same origin. It offers *प्रश्न विचारा* (Ask a question),
+> *पीक सल्ला* (Crop Advisory), *योजना पात्रता तपासा* (Scheme Eligibility) and
+> *प्रकल्पाबद्दल* (About the project). Every feature calls the **same**
+> `rag.py` / `features.py` functions; nothing is re-implemented. See section 10.
 
 ---
 
@@ -49,15 +47,13 @@ always show the source PDF and page so a farmer can verify the information.
 - Build a searchable multilingual vector index of the document text.
 - Ask a question in Marathi and get a grounded Marathi answer.
 - Cite the original source document and page for every answer.
-- A Marathi Streamlit dashboard with four sections:
-  1. Ask a question (प्रश्न विचारा) — grounded answer with citations
-  2. Crop Advisory (पीक सल्ला)
-  3. Scheme Eligibility Checker (योजना पात्रता तपासणी)
-  4. Information and limitations (माहिती व मर्यादा)
-- A standalone farmer-facing dashboard (`krishisahayak_frontend/`, plain
+- A Marathi farmer-facing dashboard (`krishisahayak_frontend/`, plain
   HTML/CSS/JS) served by a small **FastAPI** backend (`backend/api.py`) on the
-  same origin, with the same grounded answers, real citations and eligibility
-  logic as the Streamlit app.
+  same origin, with four sections:
+  1. Ask a question (प्रश्न विचारा) — grounded answer with real citations
+  2. Crop Advisory (पीक सल्ला)
+  3. Scheme Eligibility Checker (योजना पात्रता तपासा)
+  4. About the project (प्रकल्पाबद्दल) and its limitations
 
 ---
 
@@ -66,7 +62,7 @@ always show the source PDF and page so a farmer can verify the information.
 | Purpose                 | Technology                                            |
 | ----------------------- | ----------------------------------------------------- |
 | Programming language    | Python (3.11 – 3.13; 3.12 recommended)                |
-| Web interface           | Streamlit                                             |
+| Web interface           | Vanilla HTML / CSS / JavaScript (no framework)        |
 | PDF text extraction     | PyMuPDF (`pymupdf`)                                   |
 | Text embeddings         | Sentence Transformers (multilingual)                  |
 | Embedding model         | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` |
@@ -74,15 +70,13 @@ always show the source PDF and page so a farmer can verify the information.
 | Local language model    | Llama 3.1 8B via Ollama                               |
 | Calling the Ollama API  | Requests                                              |
 | JSON API for the frontend | FastAPI + Uvicorn (`backend/api.py`)                |
-| Standalone frontend     | Vanilla HTML / CSS / JavaScript (no framework)        |
 
-The Streamlit interface (section 10) and the standalone frontend + FastAPI
-backend (section 11) are two thin interfaces over the **same** Python pipeline;
-they share `rag.py`, `features.py` and `index_documents.py`.
+The frontend and the FastAPI backend are thin layers over the **same** Python
+pipeline; everything shares `rag.py`, `features.py` and `index_documents.py`.
+FastAPI serves the static site and the JSON API from one origin (section 10).
 
 No LangChain, LangGraph, React, PostgreSQL, cloud service or authentication is
-used. FastAPI is used **only** for the small JSON adapter described in section
-11. Docker packaging is optional (section 16). This keeps the project small,
+used. Docker packaging is optional (section 15). This keeps the project small,
 offline-capable and easy to understand for a college capstone.
 
 ---
@@ -91,23 +85,23 @@ offline-capable and easy to understand for a college capstone.
 
 ```
 KrishiSahayak/
-├── app.py                 # Streamlit web interface (Marathi UI)
 ├── backend/
 │   ├── __init__.py
-│   └── api.py             # FastAPI backend for the standalone frontend (/api)
+│   └── api.py             # FastAPI backend: static frontend + /api endpoints
 ├── krishisahayak_frontend/
-│   ├── index.html         # standalone HTML/CSS/JS dashboard
+│   ├── index.html         # farmer-facing HTML/CSS/JS dashboard
 │   ├── css/style.css
 │   ├── js/app.js
 │   └── README.md
-├── .streamlit/
-│   └── config.toml        # Streamlit theme (forest green / cream palette)
 ├── features.py            # Crop Advisory + Scheme Eligibility logic
 ├── ingest.py              # extraction, Devanagari repair, cleaning, chunking
 ├── index_documents.py     # multilingual embeddings + ChromaDB indexing/search
 ├── rag.py                 # RAG pipeline: retrieve + Marathi answer via Ollama
 ├── check_setup.py         # verifies the environment is ready
 ├── requirements.txt       # Python dependencies
+├── Dockerfile             # optional container image
+├── docker-compose.yml     # optional app (+ optional Ollama) containers
+├── .dockerignore          # files excluded from the image build
 ├── .gitignore             # files that must not be committed
 ├── .env.example           # example (non-secret) configuration
 ├── README.md              # this file
@@ -156,9 +150,9 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-`pip install -r requirements.txt` installs `streamlit`, `fastapi`, `uvicorn`,
-`pymupdf`, `chromadb`, `sentence-transformers` (which pulls PyTorch, several
-hundred MB) and `requests`. This is a one-time download.
+`pip install -r requirements.txt` installs `fastapi`, `uvicorn`, `pymupdf`,
+`chromadb`, `sentence-transformers` (which pulls PyTorch, several hundred MB)
+and `requests`. This is a one-time download.
 
 ---
 
@@ -412,128 +406,12 @@ You can override the chat model for one run with `--model llama3.2:3b`.
 
 ---
 
-## 10. Streamlit Web Interface (Marathi)
+## 10. Standalone Frontend + FastAPI Backend
 
-`app.py` is the farmer-facing Marathi web page. It calls the existing RAG
-pipeline in `rag.py`; the Crop Advisory and Scheme Eligibility logic lives in
-`features.py`, which also reuses `rag.py`. **All user-facing text is in
-Marathi.**
-
-### Start the app
-
-From the project folder:
-
-```powershell
-.venv\Scripts\python.exe -m streamlit run app.py
-```
-
-Then open the URL Streamlit prints (usually http://localhost:8501). Stop the
-server with `Ctrl+C`.
-
-### Required setup before starting
-
-1. The virtual environment and dependencies are installed (section 5).
-2. The documents are ingested: `ingest.py --input-dir data/pdfs`.
-3. The documents are indexed: `index_documents.py --reset`.
-4. Ollama is running and the model is available.
-
-If Ollama is not running, the page still opens but shows a clear Marathi error
-when you ask a question.
-
-### Dashboard layout
-
-Each run opens with a forest-green **hero banner** showing the brand title
-**कृषिसहायक** with the subtitle *महाराष्ट्रातील शेतकऱ्यांसाठी स्मार्ट सल्लागार*
-and a short "what it does" line, followed by the fictional-samples notice and a
-compact **dashboard grid** of facts read from the real ingestion summary
-(number of indexed documents, chunks, available crops). The left **sidebar**
-holds the settings (how many source chunks to retrieve and the active language
-model) and a small **document-library overview** whose counts come from
-`data/processed/ingest_summary.json` (they are never hard-coded).
-
-The four sections are shown as tabs so the page stays uncluttered:
-
-#### प्रश्न विचारा — Ask a question (सामान्य सहाय्यक)
-
-- **उदाहरण प्रश्न** — three example Marathi question buttons; clicking one asks
-  it immediately.
-- **तुमचा प्रश्न** — a question box and the **विचारा** button.
-- Answers appear in a chat-style layout (your question, then the answer) and
-  earlier answers stay on screen for the rest of the session.
-- **स्रोत दस्तऐवज** — each cited source listed as `4.pdf — तुकडा 3, पृष्ठ 1`,
-  with the chunk index and distance kept in a **तपशील** expander.
-- If nothing relevant is retrieved, the calm Marathi *insufficient evidence*
-  message is shown instead of a guess.
-
-#### पीक सल्ला — Crop Advisory
-
-- **पीक** — कापूस, सोयाबीन, ऊस or कांदा.
-- **वाढीची अवस्था** — पेरणीपूर्वी, पेरणी, वाढीचा काळ, फुलोरा / प्रजनन अवस्था,
-  कापणी, or माहीत नाही.
-- **तुमचा प्रश्न किंवा समस्या** — a free-text description (blank is rejected).
-- **सल्ला विचारा** — builds a focused Marathi question that includes the crop
-  and growth stage, then calls the RAG pipeline.
-- **उदाहरण प्रश्न** — four demonstration questions (their answers are generated
-  from the indexed documents, not pre-written).
-
-If retrieval finds nothing relevant, the app shows the Marathi *insufficient
-evidence* message instead of inventing pesticide dosages, fertiliser quantities,
-irrigation schedules or disease diagnoses.
-
-#### योजना पात्रता तपासा — Scheme Eligibility
-
-A short questionnaire (योजना, राज्य, जिल्हा, जमीन धारण, शेतकरी वर्ग and an
-optional note) whose answers are compared **criterion by criterion** with the
-scheme's indexed documents. It does **not** ask for Aadhaar numbers, bank
-account numbers or OTPs.
-
-Results are shown in three Marathi categories, each with a short explanation and
-the supporting source chunks:
-
-- **बहुधा पूर्ण होणाऱ्या अटी** (apparently satisfied)
-- **बहुधा पूर्ण न होणाऱ्या अटी** (apparently not satisfied)
-- **तपासता न आलेल्या अटी** (could not be verified)
-
-Safety rules built into this feature:
-
-- Eligibility rules must come from the indexed documents. Criteria not backed by
-  a real retrieved source are **dropped**, so an invented rule can never be
-  presented.
-- Unknown answers (blank, “माहीत नाही”) are never treated as satisfied; those
-  criteria become *तपासता न आलेल्या अटी*.
-- If no relevant documents are found, or the documents contain no eligibility
-  criteria, the app reports a Marathi **“पुरेशी माहिती नाही …”** warning and asks
-  you to add the official documents.
-- The result is only a **preliminary information check** (प्राथमिक). It never
-  labels a farmer “officially eligible”, “approved” or “guaranteed” to receive
-  benefits.
-
-#### माहिती व मर्यादा — Information and limitations
-
-A short, plain-Marathi page built from **information cards** that explains how
-the app works, that answers come only from the indexed documents, that citations
-must be checked before financial or agricultural decisions, that some
-resolutions are historical, that missing evidence means *unknown* (not eligible
-and not ineligible), and that current scheme details must be confirmed with the
-official department.
-
-### Theme and styling
-
-The palette (forest-green primary, warm cream background, white cards, amber
-notices) is set with the standard Streamlit theme options in
-`.streamlit/config.toml`. A small style block in `app.py` adds the brand
-subtitle, cards and status badges. No remote font service is used: the app asks
-for Devanagari-friendly system fonts (`Nirmala UI`, `Mangal`, `Noto Sans
-Devanagari`) with a normal `sans-serif` fallback, so it works offline.
-
----
-
-## 11. Standalone Frontend + FastAPI Backend
-
-The project also ships a standalone farmer-facing dashboard
-(`krishisahayak_frontend/`, plain **HTML/CSS/JS**) served by a small **FastAPI**
-backend (`backend/api.py`) on the same origin. Both interfaces call the **same**
-`rag.py` / `features.py` functions; no pipeline logic is re-implemented.
+The farmer-facing dashboard (`krishisahayak_frontend/`, plain **HTML/CSS/JS**)
+is served by a small **FastAPI** backend (`backend/api.py`) on the same origin.
+The frontend and backend call the **same** `rag.py` / `features.py` functions;
+no pipeline logic is re-implemented.
 
 ### Start the API (and the frontend)
 
@@ -546,8 +424,8 @@ From the project folder:
 Then open <http://127.0.0.1:8000/>. Interactive API docs are at
 <http://127.0.0.1:8000/api/docs>. Stop the server with `Ctrl+C`.
 
-Prerequisites are the same as the Streamlit app: documents ingested, index built
-(section 8) and Ollama running with the model pulled (section 9). If Ollama is
+Prerequisites: documents ingested, index built (section 8) and Ollama running
+with the model pulled (section 9). If Ollama is
 not running the page still opens; `/api/health` reports `"reachable": false` and
 a question returns a clear Marathi error. The first answer after starting may
 take up to ~3 minutes because the embedding model and the language model are
@@ -640,7 +518,7 @@ design. The three result buckets keep the project's distinction between
 
 ---
 
-## 12. Running the Tests
+## 11. Running the Tests
 
 Run the automated suite from the project root:
 
@@ -654,7 +532,6 @@ The suite covers:
 - indexing helpers and the embedding-model guard (`test_index_documents.py`),
 - the RAG pipeline and Marathi prompts (`test_rag.py`),
 - Crop Advisory and Scheme Eligibility logic (`test_features.py`),
-- the UI helpers plus the rendered Marathi page (`test_app.py`),
 - Marathi-specific unit, configuration and real-PDF integration tests
   (`test_marathi.py`),
 - the query-normalization and re-ranking helpers (`test_retrieval_rerank.py`),
@@ -665,8 +542,8 @@ The suite covers:
   eligibility buckets and static-asset serving, all with mocked RAG
   (`test_api.py`).
 
-All RAG/Ollama calls are mocked and the render test does not call the model, so
-the whole suite runs **without** a language model. The real-PDF and real-index
+All RAG/Ollama calls are mocked, so the whole suite runs **without** a language
+model. The real-PDF and real-index
 integration tests are skipped automatically when `data/pdfs/` or `chroma_db/`
 is absent.
 
@@ -696,7 +573,7 @@ uncertain and must be confirmed by a human.
 
 ---
 
-## 13. Known Limitations and Manual Review
+## 12. Known Limitations and Manual Review
 
 - **Ligature/reph artefacts.** A small number of extracted words contain
   reph/ligature artefacts because the PDF subset fonts lack some conjunct
@@ -720,7 +597,7 @@ uncertain and must be confirmed by a human.
 
 ---
 
-## 14. Command Summary
+## 13. Command Summary
 
 ```powershell
 # 1. Environment
@@ -737,22 +614,19 @@ python -m venv .venv
 # 4. Ask from the command line (optional)
 .venv\Scripts\python.exe rag.py --question "योजनेची पात्रता काय आहे?" --top-k 3
 
-# 5. Start the Marathi web app (Streamlit)
-.venv\Scripts\python.exe -m streamlit run app.py
-
-# 6. Start the FastAPI backend + standalone frontend (same pipeline)
+# 5. Start the FastAPI backend + frontend
 .venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
 
-# 7. Tests
+# 6. Tests
 .venv\Scripts\python.exe -m unittest discover tests
 
-# 8. Retrieval evaluation (no LLM needed)
+# 7. Retrieval evaluation (no LLM needed)
 .venv\Scripts\python.exe tests\evaluate_retrieval.py
 ```
 
 ---
 
-## 15. Roadmap
+## 14. Roadmap
 
 **Done**
 
@@ -760,7 +634,6 @@ python -m venv .venv
 - **Phase 2:** ingestion — `ingest.py` extracts, repairs, cleans and chunks PDF/TXT.
 - **Phase 3:** embeddings and indexing — multilingual Sentence Transformers + ChromaDB.
 - **Phase 4:** RAG pipeline — grounded Marathi answers via Ollama Llama 3.1 8B.
-- **Phase 5:** Marathi Streamlit interface.
 - **Extra features:** Marathi Crop Advisory and Scheme Eligibility Checker, both
   reusing the same RAG pipeline through `features.py`.
 - **Marathi migration:** multilingual embeddings, Marathi prompts/UI, Devanagari
@@ -768,7 +641,7 @@ python -m venv .venv
 - **Retrieval quality:** Marathi digit/acronym query normalization, a transparent
   lexical re-ranking step, retrieval regression tests and a labelled retrieval
   evaluation set.
-- **Phase 6 — Web frontend + API:** a standalone HTML/CSS/JS dashboard
+- **Phase 5 — Web frontend + API:** a standalone HTML/CSS/JS dashboard
   (`krishisahayak_frontend/`) served by a thin FastAPI backend
   (`backend/api.py`) over the same pipeline, with mocked-backend tests
   (`test_api.py`) and a real integration check against Ollama.
@@ -781,7 +654,7 @@ python -m venv .venv
 
 ---
 
-## 16. Docker
+## 15. Docker
 
 The project can also run as containers. The image contains the Python 3.12
 environment, the pre-built multilingual embedding cache, the ingested chunks,
@@ -798,10 +671,9 @@ docker compose up -d --build
 
 | Service | URL | Contents |
 |---|---|---|
-| `app` | http://localhost:8000/ | FastAPI backend + standalone frontend (`/api/docs` for API docs) |
-| `streamlit` | http://localhost:8501/ | Streamlit fallback dashboard |
+| `app` | http://localhost:8000/ | FastAPI backend + frontend (`/api/docs` for API docs) |
 
-Check readiness with `docker compose ps` (both should be **healthy** / running)
+Check readiness with `docker compose ps` (the app should be **healthy** / running)
 or `curl http://localhost:8000/api/health`.
 
 Stop with `docker compose down`.
@@ -840,6 +712,4 @@ If the build machine has no internet access for the embedding model, use
 - The first question in a fresh container can take 1–3 minutes while Llama 3.1
   8B loads on the Ollama side.
 - `chroma_db/` and `data/processed/` are bind-mounted in Compose, so any
-  re-indexing on the host is visible to the containers immediately.
-- The Streamlit container uses the same image with a different `command`, so
-  both interfaces share exactly the same code and data.
+  re-indexing on the host is visible to the container immediately.

@@ -19,7 +19,7 @@ class ProjectStructureTest(unittest.TestCase):
     """Verify that the Day 1 project skeleton is in place."""
 
     def test_core_files_exist(self) -> None:
-        for name in ("app.py", "ingest.py", "rag.py", "requirements.txt", "README.md"):
+        for name in ("ingest.py", "rag.py", "features.py", "backend/api.py", "requirements.txt", "README.md"):
             with self.subTest(file=name):
                 self.assertTrue(
                     (PROJECT_ROOT / name).is_file(),

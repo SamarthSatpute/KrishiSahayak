@@ -2,7 +2,7 @@
 
 This module is the **only** new backend piece. It does not re-implement any of
 the project's logic: each endpoint validates its input and then calls the
-existing functions that the Streamlit app in ``app.py`` already uses:
+existing functions that make up the project's RAG pipeline:
 
   * ``rag.answer_question``         -> ``POST /api/ask``
   * ``features.advise_crop``        -> ``POST /api/crop-advisory``
@@ -133,9 +133,9 @@ def _load_resources_or_fail():
 def _run_pipeline(func, *args, **kwargs):
     """Call an existing pipeline function and map its errors to HTTP errors.
 
-    Classification mirrors the Streamlit app: an unreachable Ollama (503), a
-    slow generation (504) and any other model error (502) are kept distinct so
-    the farmer is never told "Ollama is down" when it is merely slow.
+    Classification follows the project's error contract: an unreachable Ollama
+    (503), a slow generation (504) and any other model error (502) are kept
+    distinct so the farmer is never told "Ollama is down" when it is merely slow.
     """
     try:
         return func(*args, **kwargs)

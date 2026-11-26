@@ -31,28 +31,6 @@ services:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
 
-  # Streamlit fallback interface -> http://localhost:8501
-  streamlit:
-    image: krishisahayak:latest
-    container_name: krishisahayak-streamlit
-    build: .
-    command:
-      - streamlit
-      - run
-      - app.py
-      - --server.address=0.0.0.0
-      - --server.port=8501
-      - --server.headless=true
-    ports:
-      - "8501:8501"
-    environment: *app-env
-    volumes: *app-volumes
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    depends_on:
-      - app
-    restart: unless-stopped
-
   # Optional: a fully containerised Ollama (disabled unless profile is used).
   ollama:
     image: ollama/ollama:latest

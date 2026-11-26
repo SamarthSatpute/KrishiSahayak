@@ -11,7 +11,8 @@ This module implements the Retrieval-Augmented Generation pipeline:
 Retrieval and indexing helpers are reused from ``index_documents.py`` so the
 ingestion/indexing code is not duplicated.
 
-What this phase does NOT do (on purpose): no Streamlit web interface.
+The web interface is provided separately by ``backend/api.py`` and
+``krishisahayak_frontend/``; the RAG pipeline itself has no UI code.
 
 Quick start (with the virtual environment active, from the project folder):
 
