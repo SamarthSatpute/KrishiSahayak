@@ -1,0 +1,267 @@
+{
+  "version": 1,
+  "description": "Marathi retrieval evaluation set for KrishiSahayak. Every question is labelled with the PDF file(s) that actually contain the answer, verified by reading data/processed/chunks.jsonl (and the original PDFs). expected_pages lists only pages that were directly checked; it is left empty when a page number could not be verified. Questions flagged needs_manual_review=true have an uncertain label (for example legacy-font documents or amounts that appear on more than one page) and must be checked by a human before being treated as ground truth. Unsupported questions (expected_documents empty, expect_evidence=false) ask about topics that are genuinely absent from the corpus.",
+  "top_k": 5,
+  "questions": [
+    {
+      "id": "frp-01",
+      "category": "sugarcane_frp",
+      "question": "गाळप हंगाम २०२४–२५ साठी ऊसाचा एफआरपी दर किती आहे?",
+      "expected_documents": ["9.pdf"],
+      "expected_pages": [1, 2],
+      "expect_evidence": true,
+      "notes": "शासन निर्णय ससाका 1124/प्र.क्र.176/25-स, दि.27/11/2024. मूळ दस्तऐवजात इंग्रजी अंक (2024-2025) वापरले आहेत.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "frp-02",
+      "category": "sugarcane_frp",
+      "question": "१०.२५ टक्के साखर उताऱ्यासाठी ऊसाचा दर किती?",
+      "expected_documents": ["9.pdf"],
+      "expected_pages": [2],
+      "expect_evidence": true,
+      "notes": "१०.२५% साखर उताऱ्यासाठी मूलभूत रास्त व किफायतशीर दर रु.340 प्रति क्विंटल.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "frp-03",
+      "category": "sugarcane_frp",
+      "question": "साखर उताऱ्यात प्रत्येक ०.१ टक्के वाढ झाल्यास दरात किती फरक पडतो?",
+      "expected_documents": ["9.pdf"],
+      "expected_pages": [2],
+      "expect_evidence": true,
+      "notes": "१०.२५% वरील प्रत्येक ०.१% उतारा वाढीसाठी रु.3.32 प्रति क्विंटल प्रिमियम.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "frp-04",
+      "category": "sugarcane_frp",
+      "question": "साखर कारखान्यांनी एफआरपीपेक्षा अतिरिक्त ऊस दर कोणत्या निकषांवर द्यावा लागतो?",
+      "expected_documents": ["13.pdf"],
+      "expected_pages": [1, 2],
+      "expect_evidence": true,
+      "notes": "१३.pdf हा अतिरिक्त ऊस दर निकषांचा ठराव आहे; legacy font मुळे मजकुरात त्रुटी आहेत, म्हणून पान/निकष पुन्हा तपासावेत.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "harv-01",
+      "category": "sugarcane_harvester_subsidy",
+      "question": "ऊस तोडणी यंत्र खरेदीसाठी किती अनुदान मिळते?",
+      "expected_documents": ["11.pdf", "14.pdf", "15.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "ऊस तोडणी यंत्र अनुदान प्रकल्प (RKVY) व मुदतवाढीचे ठराव. अचूक रक्कम दस्तऐवजानुसार द्यावी.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "harv-02",
+      "category": "sugarcane_harvester_subsidy",
+      "question": "ऊस तोडणी यंत्र अनुदान प्रकल्पासाठी किती निधीची तरतूद करण्यात आली आहे?",
+      "expected_documents": ["14.pdf"],
+      "expected_pages": [2],
+      "expect_evidence": true,
+      "notes": "रु.232.43 कोटी प्रकल्प तरतूद; १४.pdf पान २ वरील मजकुरात 'Mechanized Harvesting in Sugarcane' प्रकल्पाचा उल्लेख.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "harv-03",
+      "category": "sugarcane_harvester_subsidy",
+      "question": "ऊस तोडणी यंत्र खरेदीची मुदत कोणत्या तारखेपर्यंत वाढविण्यात आली आहे?",
+      "expected_documents": ["11.pdf", "14.pdf", "15.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "अनेक मुदतवाढीचे ठराव आहेत (दि.09/05/2024, दि.06/08/2024, 15 फेब्रुवारी 2025 इ.). कोणती तारीख याची खात्री पुन्हा तपासावी.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "sap-01",
+      "category": "special_action_plan",
+      "question": "कापूस, सोयाबीन व इतर तेलबिया पिकांची उत्पादकता वाढविण्यासाठी कोणती विशेष कृती योजना आहे?",
+      "expected_documents": ["3.pdf", "4.pdf", "5.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "शासन निर्णय क्र. विकृयो-2122/प्र.क्र.39/4 अंतर्गत कापूस, सोयाबीन व इतर तेलबिया विशेष कृती योजना.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "sap-02",
+      "category": "special_action_plan",
+      "question": "कापूस व तेलबिया विशेष कृती योजना कोणत्या शासन निर्णय क्रमांकान्वये राबविली जाते?",
+      "expected_documents": ["3.pdf", "4.pdf", "5.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "शासन निर्णय क्र. विकृयो-2122/प्र.क्र.39/4 (दि.12 मार्च 2024 रोजीचा बदल परिशिष्टासह).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "sap-03",
+      "category": "special_action_plan",
+      "question": "सोयाबीन व इतर तेलबिया पिकांच्या विशेष कृती योजनेत किती निधीची तरतूद आहे?",
+      "expected_documents": ["3.pdf", "4.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "योजनेच्या आकडेवारीत कापूस व तेलबिया घटक वेगवेगळे आहेत; पान-निहाय आकडे निश्चित नाहीत, म्हणून पुन्हा तपासावे.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "csa-01",
+      "category": "cotton_soybean_assistance",
+      "question": "सन २०२३ च्या खरीप हंगामातील कापूस व सोयाबीन उत्पादक शेतकऱ्यांना कोणते अर्थसहाय्य मिळते?",
+      "expected_documents": ["2.pdf", "8.pdf"],
+      "expected_pages": [1],
+      "expect_evidence": true,
+      "notes": "०.२ हेक्टरपेक्षा कमी क्षेत्रासाठी सरसकट रु.1000, त्यापेक्षा जास्त क्षेत्रासाठी रु.5000 प्रति हेक्टर (२ हेक्टर मयादेत).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "csa-02",
+      "category": "cotton_soybean_assistance",
+      "question": "०.२ हेक्टरपेक्षा जास्त क्षेत्र असलेल्या कापूस उत्पादक शेतकऱ्याला प्रति हेक्टर किती रक्कम मिळते?",
+      "expected_documents": ["2.pdf", "8.pdf"],
+      "expected_pages": [1],
+      "expect_evidence": true,
+      "notes": "रु.5000 प्रति हेक्टर, जास्तीत जास्त २ हेक्टरपर्यंत.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "csa-03",
+      "category": "cotton_soybean_assistance",
+      "question": "सन २०२३ खरीप हंगामातील कापूस व सोयाबीन अर्थसहाय्यासाठी किती निधी उपलब्ध करून देण्यात आला?",
+      "expected_documents": ["2.pdf"],
+      "expected_pages": [1],
+      "expect_evidence": true,
+      "notes": "उवरित रु.1593.99 कोटी निधीचा उल्लेख (२.pdf पान १); त्याच दस्तऐवजात इतर निधी आकडेही असल्याने खात्री पुन्हा तपासावी.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "oni-01",
+      "category": "onion_subsidy",
+      "question": "लाल कांदा अनुदान योजनेअंतर्गत प्रति क्विंटल किती अनुदान मिळते?",
+      "expected_documents": ["6.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "रु.350 प्रति क्विंटल (सन 2022-23). ६.pdf legacy font वापरतो, मजकुरात त्रुटी असू शकतात.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "oni-02",
+      "category": "onion_subsidy",
+      "question": "कांदा उत्पादक शेतकऱ्यांना सन २०१८-१९ मध्ये प्रति क्विंटल किती अनुदान देण्यात आले?",
+      "expected_documents": ["7.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "रु.200 प्रति क्विंटल (सन 2018-19).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "onp-01",
+      "category": "onion_policy",
+      "question": "राज्यातील कांदा धोरणाबाबत समिती कोणाच्या अध्यक्षतेखाली गठित करण्यात आली आहे?",
+      "expected_documents": ["1.pdf"],
+      "expected_pages": [1],
+      "expect_evidence": true,
+      "notes": "श्री.पाशा पटेल, अध्यक्ष राज्य कृषि मूल्य आयोग यांच्या अध्यक्षतेखालील समिती; दि.18 जुलै 2025 शुद्धीपत्रक.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "prc-01",
+      "category": "procurement_price",
+      "question": "कांदा खरेदीसाठी नाफेड व एनसीसीएफ यांच्यामार्फत कोणती व्यवस्था करण्यात आली आहे?",
+      "expected_documents": ["10.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "नाफेड/एनसीसीएफ कांदा खरेदी व दक्षता समितीसंबंधीचा ठराव.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "prc-02",
+      "category": "procurement_price",
+      "question": "किमान आधारभूत योजनेअंतर्गत हमीभाव खरेदीसाठी कोणते पथक स्थापन करण्यात आले आहे?",
+      "expected_documents": ["12.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "किमान आधारभूत योजना हमीभाव खरेदी दक्षता पथक.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "his-01",
+      "category": "historical_gr",
+      "question": "ऊस दराबाबतचा महाराष्ट्र शासनाचा शासन निर्णय दिनांक २७ नोव्हेंबर २०२४ चा आहे का?",
+      "expected_documents": ["9.pdf"],
+      "expected_pages": [1],
+      "expect_evidence": true,
+      "notes": "९.pdf पान १ वर दिनांक 27/11/2024 व शासन निर्णय क्र. ससाका 1124/प्र.क्र.176/25-स.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "his-02",
+      "category": "historical_gr",
+      "question": "ऊस तोडणी यंत्र खरेदीसाठीच्या RKVY योजनेस कोणत्या तारखेला मुदतवाढ देण्यात आली?",
+      "expected_documents": ["11.pdf", "14.pdf", "15.pdf"],
+      "expected_pages": [],
+      "expect_evidence": true,
+      "notes": "अनेक तारखांचे उल्लेख; प्रश्न एकच तारीख मागत असल्याने योग्य तारीख उत्तरात निश्चित करण्यासाठी पुन्हा तपासावे.",
+      "needs_manual_review": true
+    },
+    {
+      "id": "uns-01",
+      "category": "unsupported",
+      "question": "गहू पिकाचा किमान आधारभाव (हमीभाव) किती आहे?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "गहू या पिकाचा उल्लेख दस्तऐवजांमध्ये नाही (chunks.jsonl मध्ये 'गहू' = 0).",
+      "needs_manual_review": false
+    },
+    {
+      "id": "uns-02",
+      "category": "unsupported",
+      "question": "हरभरा पिकासाठी कोणते कीटकनाशक फवारावे?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "हरभरा व कीटकनाशक यांचा उल्लेख दस्तऐवजांमध्ये नाही.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "uns-03",
+      "category": "unsupported",
+      "question": "केळी लागवडीसाठी किती अनुदान मिळते?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "केळी या पिकाचा उल्लेख दस्तऐवजांमध्ये नाही.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "uns-04",
+      "category": "unsupported",
+      "question": "पीक विमा योजनेचा हप्ता किती आहे?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "पीक विमा योजनेची माहिती दस्तऐवजांमध्ये नाही.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "uns-05",
+      "category": "unsupported",
+      "question": "पंतप्रधान किसान सन्मान निधी योजनेचा लाभ किती रुपये आहे?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "पंतप्रधान किसान योजनेची माहिती दस्तऐवजांमध्ये नाही.",
+      "needs_manual_review": false
+    },
+    {
+      "id": "uns-06",
+      "category": "unsupported",
+      "question": "मत्स्य पालनासाठी कोणती अनुदान योजना उपलब्ध आहे?",
+      "expected_documents": [],
+      "expected_pages": [],
+      "expect_evidence": false,
+      "notes": "मत्स्य पालनाची माहिती दस्तऐवजांमध्ये नाही.",
+      "needs_manual_review": false
+    }
+  ]
+}

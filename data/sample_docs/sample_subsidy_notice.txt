@@ -1,0 +1,38 @@
+=====================================================================
+SAMPLE DOCUMENT - FOR TESTING ONLY
+This text is FICTIONAL and was written only to test the KrishiSahayak
+document-ingestion software. It is NOT a real subsidy, NOT a real
+government scheme, and NOT official policy.
+=====================================================================
+
+Title: Sample Farm Input Subsidy Notice (fictional)
+Issued by: Sample Block Development Office (fictional)
+Date: 03 May 2025
+Notice number: DEMO/SUB/2025/114
+
+1. Overview
+This fictional notice describes an imaginary input subsidy used to
+demonstrate the project. Amounts, dates and rules below are invented.
+
+2. Subsidy amount
+Eligible fictional farmers may receive a flat amount of Rs. 6000 per
+season. Payments are not made in cash; they are transferred directly.
+
+3. Who can apply
+- The applicant must own or lease at least 0.5 hectares of demo land.
+- The applicant must not have received this same demo subsidy in the
+  previous season.
+- Only one application per household is allowed.
+
+4. Documents required
+- A copy of the demo land record.
+- A demo bank account linked to Aadhaar (fictional requirement).
+- A self-declaration form.
+
+5. Deadline
+Applications open on 20 May 2025 and close on 30 June 2025. Late
+applications will not be accepted under any circumstances.
+
+6. Contact
+For demo purposes only: demo-office@example.invalid (this address does
+not exist and is not a real contact).

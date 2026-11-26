@@ -1,0 +1,52 @@
+# Never copy the local Windows virtual environment into the image.
+.venv/
+venv/
+env/
+ENV/
+
+# Git / editor / OS files
+.git/
+.gitignore
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python caches and build artefacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs, temporary files and local secrets
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+.env
+.env.local
+*.env
+!.env.example
+
+# Docker files are not needed inside the image
+Dockerfile
+.dockerignore
+docker-compose.yml
+
+# Generated reports
+evaluation_report.json
+
+# IMPORTANT: do NOT ignore these — the image needs them at run time:
+#   data/pdfs/            (source documents, for optional re-indexing)
+#   data/processed/       (chunks.jsonl + ingest_summary.json, for /api/health)
+#   chroma_db/            (the pre-built vector index)
+#   krishisahayak_frontend/ (the static website served by FastAPI)

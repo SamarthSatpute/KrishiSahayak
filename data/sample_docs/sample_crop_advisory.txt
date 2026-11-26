@@ -1,0 +1,37 @@
+=====================================================================
+SAMPLE DOCUMENT - FOR TESTING ONLY
+This text is FICTIONAL and was written only to test the KrishiSahayak
+document-ingestion software. It is NOT a real government scheme, NOT
+official policy, and must never be shown to a farmer as advice.
+=====================================================================
+
+Title: Sample Green Field Crop Advisory (fictional)
+Issued by: Sample District Agriculture Office (fictional)
+Date: 12 June 2025
+Reference number: DEMO/CROP/2025/001
+
+Section 1 - Purpose
+This fictional advisory describes a made-up set of suggestions for the
+demo kharif season. It exists only so that the ingestion script has a
+realistic page of text to clean and split into chunks.
+
+Section 2 - Sowing window
+Farmers in the fictional test region are advised to complete sowing
+between 15 June 2025 and 10 July 2025. Sowing after 10 July 2025 is not
+recommended because the fictional monsoon window closes.
+
+Section 3 - Seed quantity
+Use approximately 20 kilograms of seed per hectare for the demo crop.
+Do not exceed 25 kilograms per hectare, as excess seed may reduce the
+demo yield.
+
+Section 4 - Eligibility for the demo support
+Only farmers registered in the fictional test district are eligible.
+Farmers who hold more than 2 hectares of demo land are not eligible for
+the small-farmer top-up.
+
+Section 5 - Important conditions
+- Keep the demo registration receipt for at least 3 years.
+- No fee is required to apply.
+- Applications must be submitted before 31 July 2025.
+- Incomplete applications will not be processed.

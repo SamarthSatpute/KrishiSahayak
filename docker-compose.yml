@@ -1,0 +1,68 @@
+# KrishiSahayak containers.
+#   docker compose up -d --build
+#   docker compose down
+#
+# By default the app talks to Ollama running on the HOST (http://host.docker.internal:11434).
+# To run Ollama in a container instead:
+#   docker compose --profile ollama up -d --build
+#   docker compose --profile ollama exec ollama ollama pull llama3.1:8b
+#   OLLAMA_HOST=http://ollama:11434 docker compose --profile ollama up -d
+
+x-app-env: &app-env
+  OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+  OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+  EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+
+x-app-volumes: &app-volumes
+  - ./data/processed:/app/data/processed
+  - ./chroma_db:/app/chroma_db
+
+services:
+  # FastAPI backend + standalone HTML/CSS/JS frontend -> http://localhost:8000
+  app:
+    build: .
+    image: krishisahayak:latest
+    container_name: krishisahayak-api
+    ports:
+      - "8000:8000"
+    environment: *app-env
+    volumes: *app-volumes
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  # Streamlit fallback interface -> http://localhost:8501
+  streamlit:
+    image: krishisahayak:latest
+    container_name: krishisahayak-streamlit
+    build: .
+    command:
+      - streamlit
+      - run
+      - app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    ports:
+      - "8501:8501"
+    environment: *app-env
+    volumes: *app-volumes
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      - app
+    restart: unless-stopped
+
+  # Optional: a fully containerised Ollama (disabled unless profile is used).
+  ollama:
+    image: ollama/ollama:latest
+    container_name: krishisahayak-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

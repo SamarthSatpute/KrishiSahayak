@@ -1,0 +1,73 @@
+# ---------------------------------------------------------------------------
+# KrishiSahayak .gitignore
+# Keep source code and configuration, ignore local/generated files.
+# ---------------------------------------------------------------------------
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# --- Python cache and build artifacts ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Private environment files (never commit real secrets) ---
+.env
+.env.local
+*.env
+!.env.example
+
+# --- Local vector database (keep the folder, ignore its contents) ---
+chroma_db/*
+!chroma_db/.gitkeep
+
+# --- Downloaded / generated model artifacts ---
+models/
+model_cache/
+*.gguf
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+.cache/
+huggingface/
+sentence_transformers/
+
+# --- Generated data (keep the folder structure, ignore processed output) ---
+data/processed/*
+!data/processed/.gitkeep
+
+# --- Temporary files ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editor / IDE settings ---
+.vscode/
+.idea/
+*.code-workspace
+
+# --- Testing / tooling caches ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

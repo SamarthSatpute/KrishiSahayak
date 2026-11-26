@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="mr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e4936">
+  <title>कृषिसहायक — शेतकरी सल्ला प्रणाली</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="मुख्य नेव्हिगेशन">
+      <a class="brand" href="#" aria-label="कृषिसहायक मुख्यपृष्ठ">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M23 41C9 35 5 23 10 8c9 2 15 7 16 15C29 12 36 6 44 5c1 16-5 29-21 36Z"/><path d="M23 41 26 21M24 32 14 20M26 26 36 15"/></svg>
+        </span>
+        <span>कृषिसहायक</span>
+      </a>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="question"><span class="nav-icon" aria-hidden="true">▢</span><span>प्रश्न विचारा</span></button>
+        <button class="nav-item" data-view="crop"><span class="nav-icon" aria-hidden="true">❁</span><span>पीक सल्ला</span></button>
+        <button class="nav-item" data-view="eligibility"><span class="nav-icon" aria-hidden="true">▤</span><span>योजना पात्रता तपासा</span></button>
+        <button class="nav-item" data-view="examples"><span class="nav-icon" aria-hidden="true">♧</span><span>उदाहरण प्रश्न</span></button>
+        <button class="nav-item" data-view="about"><span class="nav-icon" aria-hidden="true">ⓘ</span><span>प्रकल्पाबद्दल</span></button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="mini-leaf" aria-hidden="true">❧</span>
+        <p>महाराष्ट्रातील शेतकऱ्यांसाठी विश्वासार्ह माहिती</p>
+        <small>शासकीय दस्तऐवजांवर आधारित</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">शेतकरी सहाय्य • महाराष्ट्र</p>
+          <h1>कृषिसहायक</h1>
+          <h2>महाराष्ट्रातील शेतकऱ्यांसाठी स्मार्ट सल्लागार</h2>
+          <p class="hero-description">शासकीय शासन निर्णय (GR) आणि उपलब्ध अधिकृत दस्तऐवजांच्या आधारे आपल्या शेतीविषयक प्रश्नांची उत्तरे मिळवा.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="mountain mountain-back"></div>
+          <div class="mountain mountain-front"></div>
+          <div class="field field-one"></div>
+          <div class="field field-two"></div>
+          <div class="field-lines"></div>
+          <div class="farmhouse"><span></span></div>
+          <div class="tree tree-a"></div><div class="tree tree-b"></div>
+          <div class="farmer"><span class="turban"></span><span class="body"></span></div>
+        </div>
+        <div class="document-badge">
+          <span class="document-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 42"><path d="M5 1h18l9 9v30H5z" fill="currentColor"/><path d="M23 1v10h9M10 17h16M10 23h16M10 29h12" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          </span>
+          <span><strong id="document-count">शासकीय दस्तऐवज</strong><small id="document-detail">माहिती लोड होत आहे…</small></span>
+        </div>
+      </header>
+
+      <div class="dashboard-grid">
+        <section class="main-column">
+          <div class="feature-grid">
+            <button class="feature-card feature-green" data-view="question">
+              <span class="feature-icon chat-icon" aria-hidden="true">•••</span>
+              <span class="feature-copy"><strong>कृषीविषयक प्रश्न विचारा</strong><small>पिक व्यवस्थापन, अनुदान, योजना, दर आणि नियम यांसंबंधी विश्वसनीय उत्तरे मिळवा.</small></span>
+            </button>
+            <button class="feature-card feature-amber" data-view="eligibility">
+              <span class="feature-icon check-icon" aria-hidden="true">✓</span>
+              <span class="feature-copy"><strong>योजना पात्रता तपासा</strong><small>आपली माहिती भरा आणि उपलब्ध निकषांनुसार पात्रतेची प्राथमिक तपासणी करा.</small></span>
+            </button>
+          </div>
+
+          <section class="panel question-panel" id="question-view">
+            <div class="section-heading">
+              <span class="heading-icon" aria-hidden="true">●</span>
+              <h3>आपला प्रश्न येथे विचारा</h3>
+            </div>
+            <form id="question-form">
+              <label class="sr-only" for="question-input">आपला प्रश्न</label>
+              <textarea id="question-input" rows="3" placeholder="उदा. उसाचा एफआरपी दर किती आहे?" required></textarea>
+              <div class="submit-row"><button class="primary-button" type="submit"><span aria-hidden="true">➤</span> प्रश्न पाठवा</button></div>
+            </form>
+            <div class="separator"><span>किंवा उदाहरण प्रश्नांपैकी एक निवडा</span></div>
+            <div class="suggestion-grid" id="suggestion-grid">
+              <button class="suggestion" data-question="कापूस पिकाला आर्थिक मदत मिळते का?"><span>❧</span>कापूस पिकाला आर्थिक मदत मिळते का?</button>
+              <button class="suggestion" data-question="ऊस तोडणी यंत्र खरेदीसाठी अनुदान किती मिळते?"><span>⚙</span>ऊस तोडणी यंत्र खरेदीसाठी अनुदान किती मिळते?</button>
+              <button class="suggestion" data-question="सोयाबीन अर्थसहाय्याची गणना कशी केली जाते?"><span>♧</span>सोयाबीन अर्थसहाय्याची गणना कशी केली जाते?</button>
+              <button class="suggestion" data-question="योजनेसाठी पात्रता निकष काय आहेत?"><span>▤</span>योजनेसाठी पात्रता निकष काय आहेत?</button>
+              <button class="suggestion" data-question="१०.२५ टक्के साखर उताऱ्यासाठी ऊसाचा दर किती आहे?"><span>₹</span>१०.२५ टक्के साखर उताऱ्यासाठी ऊसाचा दर किती आहे?</button>
+              <button class="suggestion" data-question="सध्या अर्ज करता येतो का?"><span>▦</span>सध्या अर्ज करता येतो का?</button>
+            </div>
+          </section>
+
+          <section class="panel answer-panel hidden" id="answer-panel" aria-live="polite">
+            <div class="section-heading"><span class="heading-icon" aria-hidden="true">✦</span><h3>आपले उत्तर</h3></div>
+            <p id="answer-status" class="answer-status">उत्तर तयार होत आहे…</p>
+            <div id="answer-text" class="answer-text"></div>
+            <div id="sources" class="sources"></div>
+          </section>
+
+          <section class="panel hidden" id="crop-view">
+            <div class="section-heading"><span class="heading-icon" aria-hidden="true">❁</span><h3>पीक सल्ला</h3></div>
+            <p class="muted">पीक, वाढीची अवस्था आणि तुमची समस्या निवडा. सल्ला फक्त अनुक्रमित शासकीय दस्तऐवजांवर आधारित आहे.</p>
+            <form id="crop-form" class="eligibility-form">
+              <label>पीक
+                <select id="crop-select" required></select>
+              </label>
+              <label>वाढीची अवस्था
+                <select id="stage-select"></select>
+              </label>
+              <label>तुमचा प्रश्न किंवा समस्या
+                <textarea id="crop-problem" rows="3" placeholder="उदा. पाने पिवळी पडत आहेत. मी काय तपासावे?" required></textarea>
+              </label>
+              <button class="primary-button" type="submit">सल्ला मिळवा</button>
+            </form>
+            <div id="crop-result" class="result-box hidden" aria-live="polite"></div>
+          </section>
+
+          <section class="panel hidden" id="eligibility-view">
+            <div class="section-heading"><span class="heading-icon">✓</span><h3>योजना पात्रता तपासा</h3></div>
+            <p class="muted">ही प्राथमिक तपासणी आहे. अंतिम पात्रता संबंधित शासकीय विभागाकडून निश्चित केली जाते.</p>
+            <form id="eligibility-form" class="eligibility-form">
+              <label>योजना
+                <select id="scheme-select" required></select>
+              </label>
+              <label id="custom-scheme-field" class="hidden">योजनेचे नाव
+                <input id="custom-scheme" type="text" placeholder="उदा. योजनेचे नाव">
+              </label>
+              <label>राज्य
+                <input id="state-input" type="text" placeholder="उदा. महाराष्ट्र">
+              </label>
+              <label>जिल्हा (ऐच्छिक)
+                <input id="district-input" type="text">
+              </label>
+              <label>जमीन धारण / मालकीचा तपशील
+                <input id="landholding-input" type="text" placeholder="उदा. १.५ हेक्टर (माहीत नसल्यास रिकामे ठेवा)">
+              </label>
+              <label>शेतकरी वर्ग
+                <select id="category-select"></select>
+              </label>
+              <label>इतर संबंधित तपशील (ऐच्छिक)
+                <textarea id="eligibility-other" rows="2"></textarea>
+              </label>
+              <button class="primary-button" type="submit">माहिती तपासा</button>
+            </form>
+            <p class="muted">आधार क्रमांक, बँक खाते क्रमांक किंवा OTP टाकू नका. या प्राथमिक तपासणीसाठी फक्त गैर-संवेदनशील माहिती पुरते.</p>
+            <div id="eligibility-result" class="result-box hidden" aria-live="polite"></div>
+          </section>
+
+          <section class="panel hidden" id="examples-view">
+            <div class="section-heading"><span class="heading-icon">✦</span><h3>उदाहरण प्रश्न</h3></div>
+            <p class="muted">खालील प्रश्न निवडल्यावर तो प्रश्न सहाय्यकाकडे पाठवता येईल.</p>
+            <div class="example-list">
+              <button class="suggestion" data-question="गाळप हंगाम २०२४–२५ साठी ऊसाचा एफआरपी दर किती आहे?">गाळप हंगाम २०२४–२५ साठी ऊसाचा एफआरपी दर किती आहे?</button>
+              <button class="suggestion" data-question="ऊस तोडणी यंत्र खरेदीसाठी अनुदान किती मिळते?">ऊस तोडणी यंत्र खरेदीसाठी अनुदान किती मिळते?</button>
+              <button class="suggestion" data-question="सन २०२३ खरीप हंगामात कापूस उत्पादकांसाठी कोणती मदत होती?">सन २०२३ खरीप हंगामात कापूस उत्पादकांसाठी कोणती मदत होती?</button>
+            </div>
+          </section>
+
+          <section class="panel hidden" id="about-view">
+            <div class="section-heading"><span class="heading-icon">ⓘ</span><h3>प्रकल्पाबद्दल</h3></div>
+            <p>कृषिसहायक हा उपलब्ध शासकीय कृषी दस्तऐवजांमधून माहिती शोधून मराठीत उत्तर देण्यासाठी तयार केलेला शैक्षणिक प्रकल्प आहे.</p>
+            <p class="muted">प्रणालीतील माहिती अपूर्ण किंवा कालबाह्य असू शकते. आर्थिक किंवा शेतीविषयक निर्णय घेण्यापूर्वी संबंधित अधिकृत विभागाकडून पडताळणी करा.</p>
+          </section>
+        </section>
+
+        <aside class="right-rail">
+          <section class="rail-card examples-card">
+            <div class="rail-heading"><span class="rail-icon bulb-icon" aria-hidden="true">☼</span><h3>उदाहरण प्रश्न</h3></div>
+            <div class="rail-questions">
+              <button data-question="कापूस पिकाला आर्थिक मदत मिळते का?"><span>›</span>कापूस पिकाला आर्थिक मदत मिळते का?<span>›</span></button>
+              <button data-question="सोयाबीन अर्थसहाय्याची गणना कशी केली जाते?"><span>›</span>सोयाबीन अर्थसहाय्याची गणना कशी केली जाते?<span>›</span></button>
+              <button data-question="गाळप हंगाम २०२४–२५ साठी ऊसाचा एफआरपी दर किती आहे?"><span>›</span>गाळप हंगाम २०२४–२५ साठी ऊसाचा एफआरपी दर किती आहे?<span>›</span></button>
+              <button data-question="योजनेसाठी पात्रता निकष काय आहेत?"><span>›</span>योजनेसाठी पात्रता निकष काय आहेत?<span>›</span></button>
+              <button data-question="सध्या अर्ज करता येतो का?"><span>›</span>सध्या अर्ज करता येतो का?<span>›</span></button>
+            </div>
+          </section>
+          <section class="rail-card notice-card">
+            <div class="rail-heading"><span class="rail-icon shield-icon" aria-hidden="true">✓</span><h3>महत्त्वाची सूचना</h3></div>
+            <p>ही उत्तरे उपलब्ध शासकीय दस्तऐवजांवर आधारित आहेत. अद्ययावत माहिती आणि पात्रतेसाठी संबंधित शासकीय विभागाच्या संकेतस्थळावर पडताळणी करा.</p>
+          </section>
+          <section class="rail-card limits-card">
+            <div class="rail-heading"><span class="rail-icon alert-icon" aria-hidden="true">!</span><h3>मर्यादा</h3></div>
+            <p>सर्व योजना, पिके किंवा प्रत्येक परिस्थिती या दस्तऐवजांमध्ये समाविष्ट असेलच असे नाही. या प्रणालीला मार्गदर्शक म्हणून वापरा.</p>
+          </section>
+        </aside>
+      </div>
+      <footer class="footer">कृषिसहायक • शासकीय दस्तऐवजांवर आधारित मार्गदर्शन</footer>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

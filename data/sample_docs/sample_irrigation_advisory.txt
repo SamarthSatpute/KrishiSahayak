@@ -1,0 +1,35 @@
+=====================================================================
+SAMPLE DOCUMENT - FOR TESTING ONLY
+This text is FICTIONAL and was written only to test the KrishiSahayak
+document-ingestion software. It is NOT a real weather advisory, NOT a
+real irrigation scheme, and NOT official policy.
+=====================================================================
+
+Title: Sample Irrigation and Weather Advisory (fictional)
+Issued by: Sample Water Resources Cell (fictional)
+Date: 28 July 2025
+Advisory number: DEMO/IRR/2025/207
+
+Part A - Fictional weather outlook
+The demo forecast expects light to moderate rainfall between 1 August
+2025 and 7 August 2025. Heavy rainfall is not expected during this
+period. Temperatures may range from 24 degrees C to 31 degrees C.
+
+Part B - Irrigation guidance (fictional)
+If rainfall exceeds 50 millimetres in a single day, stop irrigation for
+at least 48 hours. Do not irrigate when the soil is already saturated.
+Irrigate early in the morning only, to reduce water loss.
+
+Part C - Eligibility for the demo water-saving kit
+- Small and marginal farmers with up to 2 hectares are eligible.
+- Farmers with more than 2 hectares are not eligible for this demo kit.
+- A farmer must not have received a demo kit in the last 5 years.
+
+Part D - How to apply
+Submit the fictional application form on or before 15 August 2025.
+There is no application fee. Incomplete forms will be rejected without
+notice.
+
+Part E - Notes
+These instructions are invented for software testing. They must not be
+used to make real farming decisions.

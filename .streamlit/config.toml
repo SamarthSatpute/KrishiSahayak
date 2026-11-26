@@ -1,0 +1,11 @@
+# KrishiSahayak - Streamlit theme configuration.
+#
+# Forest green as the primary colour, warm cream background, white cards and
+# dark green-grey text. These are the standard, long-supported theme options,
+# so the app keeps working across Streamlit versions without extra packages.
+
+[theme]
+primaryColor = "#1B5E20"            # forest green - buttons, sliders, active tab
+backgroundColor = "#FAF7EF"         # warm cream page background
+secondaryBackgroundColor = "#FFFFFF"  # white cards / sidebar
+textColor = "#1F2A24"               # dark green-grey, high contrast on cream

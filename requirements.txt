@@ -1,0 +1,29 @@
+# KrishiSahayak - direct Python dependencies
+#
+# Supported Python versions: 3.11, 3.12, 3.13 (3.12 recommended).
+# Install everything with:
+#
+#     pip install -r requirements.txt
+#
+# Notes:
+#   * "sentence-transformers" pulls in PyTorch automatically, so you do NOT
+#     need to install torch yourself unless your environment requires it.
+#   * Only the direct dependencies are listed here. Transitive packages
+#     (PyTorch, transformers, numpy, ...) are resolved by pip.
+#   * Minimum versions are given so the packages work together on modern
+#     Python. Upper bounds only guard against a future breaking major release.
+
+streamlit>=1.40,<2.0          # web interface (Phase 5, kept as a fallback)
+fastapi>=0.115,<1.0           # JSON API for the HTML/CSS/JS frontend (backend/api.py)
+uvicorn>=0.30,<1.0            # ASGI server that runs backend/api.py
+pymupdf>=1.24,<2.0            # PDF text extraction - used by ingest.py
+chromadb>=0.5,<2.0            # local vector database - used by index_documents.py
+sentence-transformers>=3.0    # multilingual Marathi text embeddings
+requests>=2.32,<3.0           # talk to the Ollama HTTP API (Phase 4)
+#
+# Optional OCR (NOT installed by default, and not normally needed):
+# every PDF in data/pdfs has a real text layer, so no OCR is run. If you later
+# add scanned/image-only PDFs, install OCR support yourself:
+#     pip install pytesseract pdf2image      # plus the Tesseract engine + Marathi (mar) data
+# such pages are detected and reported by ingest.py as "pages with no usable
+# text" instead of being silently trusted.
