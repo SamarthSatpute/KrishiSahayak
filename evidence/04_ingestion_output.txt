@@ -1,0 +1,54 @@
+﻿======================================================================
+KrishiSahayak - document ingestion
+======================================================================
+Input directory : data\pdfs
+Output directory: data\processed
+Chunk size      : 1000 characters
+Chunk overlap   : 150 characters
+
+Files processed : 15
+Total chunks    : 154
+Skipped (unsupported format): 0
+Files with errors: 0
+
+Per document:
+  - 1.pdf: 7 chunk(s), pages [1, 2, 3]
+      text repaired from a legacy font on 3 page(s)
+  - 10.pdf: 12 chunk(s), pages [1, 2, 3, 4, 5, 6]
+      text repaired from a legacy font on 6 page(s)
+  - 11.pdf: 5 chunk(s), pages [1, 2]
+      text repaired from a legacy font on 2 page(s)
+  - 12.pdf: 11 chunk(s), pages [1, 2, 3, 4]
+      text repaired from a legacy font on 4 page(s)
+  - 13.pdf: 11 chunk(s), pages [1, 2, 3]
+      text repaired from a legacy font on 3 page(s)
+      legacy fonts (review): ABCDEE+DVOT-Surekh
+  - 14.pdf: 7 chunk(s), pages [1, 2]
+      text repaired from a legacy font on 2 page(s)
+  - 15.pdf: 6 chunk(s), pages [1, 2]
+      text repaired from a legacy font on 2 page(s)
+  - 2.pdf: 8 chunk(s), pages [1, 2, 3]
+      text repaired from a legacy font on 3 page(s)
+  - 3.pdf: 15 chunk(s), pages [1, 2, 3, 4, 5, 6]
+      text repaired from a legacy font on 6 page(s)
+  - 4.pdf: 16 chunk(s), pages [1, 2, 3, 4, 5, 6]
+      text repaired from a legacy font on 6 page(s)
+  - 5.pdf: 15 chunk(s), pages [1, 2, 3, 4, 5, 6]
+      text repaired from a legacy font on 6 page(s)
+  - 6.pdf: 15 chunk(s), pages [1, 2, 3, 4, 5, 6]
+      text repaired from a legacy font on 6 page(s)
+      legacy fonts (review): ABCDEE+DVOT-SurekhMR, ABCDEE+DVOT-SurekhMR,Bold
+  - 7.pdf: 7 chunk(s), pages [1, 2, 3]
+      text repaired from a legacy font on 3 page(s)
+  - 8.pdf: 12 chunk(s), pages [1, 2, 3, 4]
+      text repaired from a legacy font on 4 page(s)
+  - 9.pdf: 7 chunk(s), pages [1, 2, 3]
+      text repaired from a legacy font on 3 page(s)
+
+Documents needing manual review: 2
+  - 13.pdf
+  - 6.pdf
+
+Chunks saved to : data\processed\chunks.jsonl
+Summary saved to: data\processed\ingest_summary.json
+======================================================================

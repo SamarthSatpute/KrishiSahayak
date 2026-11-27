@@ -110,7 +110,8 @@ KrishiSahayak/
 │   ├── sample_docs/       # fictional English samples (kept for early testing)
 │   └── processed/         # ingest.py output (chunks.jsonl, ingest_summary.json)
 ├── chroma_db/             # local vector database (created by index_documents.py)
-└── tests/                 # automated tests + test_search.py demo
+├── tests/                 # automated tests + test_search.py demo
+└── evidence/              # screenshots and command outputs (see evidence/README.md)
 ```
 
 The real collection lives **only** in `data/pdfs/`. The fictional samples in

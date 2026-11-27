@@ -1,0 +1,110 @@
+{
+  "scheme": "कापूस व सोयाबीन उत्पादक शेतकऱ्यांसाठी कृती योजना व अनुदान",
+  "answers": {
+    "State": "महाराष्ट्र",
+    "District": "पुणे",
+    "Landholding": "१.५ हेक्टर",
+    "Farmer category": "अल्प व अत्यल्प भूधारक"
+  },
+  "satisfied": [
+    {
+      "criterion": "Farmer category",
+      "explanation": "Alp v atyalp bhudhak",
+      "sources": [
+        {
+          "filename": "4.pdf",
+          "page": 2,
+          "chunk_index": 4,
+          "distance": 0.3030751943588257
+        }
+      ]
+    }
+  ],
+  "not_satisfied": [],
+  "unverified": [
+    {
+      "criterion": "State",
+      "explanation": "",
+      "sources": [
+        {
+          "filename": "4.pdf",
+          "page": 2,
+          "chunk_index": 4,
+          "distance": 0.3030751943588257
+        }
+      ]
+    },
+    {
+      "criterion": "District",
+      "explanation": "",
+      "sources": [
+        {
+          "filename": "4.pdf",
+          "page": 2,
+          "chunk_index": 4,
+          "distance": 0.3030751943588257
+        }
+      ]
+    },
+    {
+      "criterion": "Landholding",
+      "explanation": "",
+      "sources": [
+        {
+          "filename": "4.pdf",
+          "page": 2,
+          "chunk_index": 4,
+          "distance": 0.3030751943588257
+        }
+      ]
+    },
+    {
+      "criterion": "Taluka selection",
+      "explanation": "",
+      "sources": [
+        {
+          "filename": "4.pdf",
+          "page": 2,
+          "chunk_index": 3,
+          "distance": 0.36844801902770996
+        }
+      ]
+    }
+  ],
+  "insufficient_information": false,
+  "message": "",
+  "retrieved_sources": [
+    {
+      "filename": "4.pdf",
+      "page": 2,
+      "chunk_index": 4,
+      "distance": 0.3030751943588257
+    },
+    {
+      "filename": "3.pdf",
+      "page": 2,
+      "chunk_index": 4,
+      "distance": 0.321946382522583
+    },
+    {
+      "filename": "4.pdf",
+      "page": 1,
+      "chunk_index": 2,
+      "distance": 0.309320330619812
+    },
+    {
+      "filename": "6.pdf",
+      "page": 1,
+      "chunk_index": 1,
+      "distance": 0.33844679594039917
+    },
+    {
+      "filename": "4.pdf",
+      "page": 2,
+      "chunk_index": 3,
+      "distance": 0.36844801902770996
+    }
+  ],
+  "fictional_sources": false,
+  "preliminary": true
+}

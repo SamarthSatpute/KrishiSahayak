@@ -42,8 +42,9 @@ Dockerfile
 .dockerignore
 docker-compose.yml
 
-# Generated reports
+# Generated reports and screenshots (not needed in the container image)
 evaluation_report.json
+evidence/
 
 # IMPORTANT: do NOT ignore these — the image needs them at run time:
 #   data/pdfs/            (source documents, for optional re-indexing)

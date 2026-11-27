@@ -1,0 +1,27 @@
+﻿python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher 
+rate limits and faster downloads.
+At C:\Users\Asus\AppData\Local\Temp\opencode\collect_evidence.ps1:14 char:1
++ & .venv\Scripts\python.exe "C:\Users\Asus\AppData\Local\Temp\opencode ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Embedding model : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+Collection name : krishisahayak_documents
+Chunk count     : 154
+
+Stored metadata (first 5 chunks):
+  document='1.pdf' page=1 chunk_index=0
+  document='1.pdf' page=1 chunk_index=1
+  document='1.pdf' page=2 chunk_index=2
+  document='1.pdf' page=2 chunk_index=3
+  document='1.pdf' page=2 chunk_index=4
+
+Sample search: 'ऊसाची एफ.आर.पी. किती आहे?'
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  24%|██▎       | 47/199 [00:00<00:00, 465.54it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1053.86it/s]
+  1. 5.pdf  page=5  similarity=0.5243
+  2. 6.pdf  page=6  similarity=0.4555
+  3. 5.pdf  page=4  similarity=0.4554

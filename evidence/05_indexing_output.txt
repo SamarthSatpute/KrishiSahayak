@@ -1,0 +1,29 @@
+﻿python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher 
+rate limits and faster downloads.
+At line:3 char:1
++ & .venv\Scripts\python.exe index_documents.py --reset 2>&1 | Out-File ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  18%|█▊        | 35/199 [00:00<00:00, 318.29it/s]
+Loading weights:  34%|███▎      | 67/199 [00:00<00:00, 160.67it/s]
+Loading weights:  44%|████▎     | 87/199 [00:00<00:00, 133.29it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 293.74it/s]
+======================================================================
+KrishiSahayak - embedding + ChromaDB indexing
+======================================================================
+Chunks file     : data\processed\chunks.jsonl
+ChromaDB folder : chroma_db
+Collection      : krishisahayak_documents
+Embedding model : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+Chunks loaded   : 154
+Chunks indexed  : 154
+Chunks skipped  : 0
+
+Collection now holds 154 record(s).
+(Re-running is safe: IDs are stable, so no duplicates are created.)
+======================================================================

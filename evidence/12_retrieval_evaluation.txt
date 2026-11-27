@@ -1,0 +1,64 @@
+﻿python.exe : Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher 
+rate limits and faster downloads.
+At C:\Users\Asus\AppData\Local\Temp\opencode\collect_evidence.ps1:22 char:1
++ & .venv\Scripts\python.exe tests\evaluate_retrieval.py 2>&1 | Out-Fil ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: You ar...ster downloads.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+KrishiSahayak retrieval evaluation
+questions : C:\Users\Asus\Downloads\capstone\KrishiSahayak\tests\evaluation_questions.json (26 questions)
+chroma_db : C:\Users\Asus\Downloads\capstone\KrishiSahayak\chroma_db
+model     : sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+top-k     : 5
+
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:  31%|███       | 61/199 [00:00<00:00, 586.48it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 1800.59it/s]
+QID      CATEGORY                     HIT  RANK  EXPECTED               RETRIEVED
+---------------------------------------------------------------------------------
+frp-01   sugarcane_frp                yes  1     9.pdf                  9.pdf,5.pdf,9.pdf,5.pdf,9.pdf
+frp-02   sugarcane_frp                yes  1     9.pdf                  9.pdf,9.pdf,13.pdf,13.pdf,13.pdf
+frp-03   sugarcane_frp                yes  1     9.pdf                  9.pdf,9.pdf,13.pdf,13.pdf,13.pdf
+frp-04   sugarcane_frp                yes  1     13.pdf                 13.pdf,13.pdf,13.pdf,13.pdf,13.pdf
+harv-01  sugarcane_harvester_subsidy  yes  1     11.pdf,14.pdf,15.pdf   11.pdf,11.pdf,3.pdf,7.pdf,14.pdf
+harv-02  sugarcane_harvester_subsidy  yes  1     14.pdf                 14.pdf,2.pdf,14.pdf,7.pdf,3.pdf
+harv-03  sugarcane_harvester_subsidy  yes  1     11.pdf,14.pdf,15.pdf   15.pdf,14.pdf,11.pdf,14.pdf,11.pdf
+sap-01   special_action_plan          yes  1     3.pdf,4.pdf,5.pdf      4.pdf,3.pdf,3.pdf,3.pdf,4.pdf
+sap-02   special_action_plan          yes  1     3.pdf,4.pdf,5.pdf      4.pdf,4.pdf,5.pdf,4.pdf,4.pdf
+sap-03   special_action_plan          yes  1     3.pdf,4.pdf            3.pdf,3.pdf,3.pdf,2.pdf,2.pdf
+csa-01   cotton_soybean_assistance    yes  1     2.pdf,8.pdf            8.pdf,6.pdf,3.pdf,5.pdf,4.pdf
+csa-02   cotton_soybean_assistance    yes  1     2.pdf,8.pdf            2.pdf,8.pdf,3.pdf,8.pdf,4.pdf
+csa-03   cotton_soybean_assistance    NO   -     2.pdf                  8.pdf,6.pdf,3.pdf,4.pdf,1.pdf
+oni-01   onion_subsidy                yes  1     6.pdf                  6.pdf,7.pdf,1.pdf,6.pdf,6.pdf
+oni-02   onion_subsidy                yes  1     7.pdf                  7.pdf,6.pdf,2.pdf,3.pdf,3.pdf
+onp-01   onion_policy                 yes  3     1.pdf                  4.pdf,4.pdf,1.pdf,12.pdf,10.pdf
+prc-01   procurement_price            yes  1     10.pdf                 10.pdf,10.pdf,10.pdf,12.pdf,10.pdf
+prc-02   procurement_price            NO   -     12.pdf                 4.pdf,4.pdf,11.pdf,10.pdf,6.pdf
+his-01   historical_gr                NO   -     9.pdf                  13.pdf,14.pdf,15.pdf,1.pdf,11.pdf
+his-02   historical_gr                yes  1     11.pdf,14.pdf,15.pdf   11.pdf,14.pdf,11.pdf,15.pdf,14.pdf
+uns-01   unsupported                  n/a  -     (none expected)        4.pdf,2.pdf,3.pdf,4.pdf,3.pdf
+uns-02   unsupported                  n/a  -     (none expected)        4.pdf,3.pdf,4.pdf,3.pdf,4.pdf
+uns-03   unsupported                  n/a  -     (none expected)        7.pdf,3.pdf,6.pdf,6.pdf,6.pdf
+uns-04   unsupported                  n/a  -     (none expected)        6.pdf,4.pdf,9.pdf,8.pdf,2.pdf
+uns-05   unsupported                  n/a  -     (none expected)        7.pdf,2.pdf,6.pdf,6.pdf,6.pdf
+uns-06   unsupported                  n/a  -     (none expected)        6.pdf,6.pdf,6.pdf,7.pdf,7.pdf
+
+MISSING EXPECTED SOURCE:
+  - csa-03: expected ['2.pdf'] | got ['8.pdf', '6.pdf', '3.pdf', '4.pdf', '1.pdf']
+  - prc-02: expected ['12.pdf'] | got ['4.pdf', '4.pdf', '11.pdf', '10.pdf', '6.pdf']
+  - his-01: expected ['9.pdf'] | got ['13.pdf', '14.pdf', '15.pdf', '1.pdf', '11.pdf']
+
+hit@5: 17/20 (85%)
+unsupported questions (no source expected): 6
+page labels checked: 10 (matched 8)
+labels needing manual review: 6
+  - frp-04 (sugarcane_frp)
+  - harv-03 (sugarcane_harvester_subsidy)
+  - sap-03 (special_action_plan)
+  - csa-03 (cotton_soybean_assistance)
+  - oni-01 (onion_subsidy)
+  - his-02 (historical_gr)
+
+JSON report written to: C:\Users\Asus\Downloads\capstone\KrishiSahayak\evaluation_report.json

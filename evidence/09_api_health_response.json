@@ -1,0 +1,18 @@
+{
+  "status": "ok",
+  "service": "krishisahayak",
+  "api": {
+    "available": true
+  },
+  "ollama": {
+    "host": "http://localhost:11434",
+    "model": "llama3.1:8b",
+    "reachable": true,
+    "model_present": true
+  },
+  "library": {
+    "documents": 15,
+    "chunks": 154,
+    "pages": 59
+  }
+}
