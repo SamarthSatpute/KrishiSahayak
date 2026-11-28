@@ -49,6 +49,7 @@ data/processed/*
 
 # --- Temporary files ---
 *.log
+*.err
 *.tmp
 *.temp
 *.bak
